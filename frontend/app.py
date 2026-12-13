@@ -1,0 +1,82 @@
+
+import io
+from pathlib import Path
+
+import pandas as pd
+import requests
+import streamlit as st
+from PIL import Image, ImageOps
+
+API_URL_DEFAULT = "http://127.0.0.1:8000"
+EXAMPLES_DIR = Path(__file__).parent / "examples"
+EMOJI = {"angry": "😠", "happy": "😄", "neutral": "😐", "sad": "😢", "surprise": "😲"}
+
+st.set_page_config(page_title="Face Expression Detector AI", page_icon="🎭", layout="centered")
+
+with st.sidebar:
+    st.header("Settings")
+    api_url = st.text_input("Backend URL", API_URL_DEFAULT).rstrip("/")
+    try:
+        ok = requests.get(f"{api_url}/health", timeout=3).json().get("model_loaded")
+    except requests.RequestException:
+        ok = False
+    if ok:
+        st.success("Backend connected")
+    else:
+        st.error("Backend not reachable. Start it with:\n\n`uvicorn main:app --port 8000`")
+    st.caption("Model: CNN, 96×96 grayscale · classes: angry, happy, neutral, sad, surprise")
+
+st.title("🎭 Face Expression Detector")
+st.write("Pick an example image or upload your own. The model sees it in **black & white**.")
+
+
+def classify(image_bytes: bytes, filename: str):
+    img = ImageOps.exif_transpose(Image.open(io.BytesIO(image_bytes)))
+    gray = img.convert("L")
+
+    c1, c2 = st.columns(2)
+    c1.image(img, caption="Your image", width="stretch")
+    c2.image(gray.resize((96, 96)), caption="What the model sees (96×96, B&W)",
+             width="stretch", clamp=True)
+
+    with st.spinner("Predicting..."):
+        try:
+            r = requests.post(
+                f"{api_url}/predict", files={"file": (filename, image_bytes)}, timeout=30
+            )
+        except requests.RequestException as e:
+            st.error(f"Could not reach the backend at {api_url}.\n\n{e}")
+            return
+    if r.status_code != 200:
+        st.error(f"Backend error ({r.status_code}): {r.json().get('detail', r.text)}")
+        return
+
+    res = r.json()
+    label = res["prediction"]
+    st.subheader(f"{EMOJI.get(label, '')} {label.capitalize()}")
+    st.metric("Confidence", f"{res['confidence']:.1f}%")
+    df = pd.DataFrame({"Probability (%)": res["probabilities"]})
+    st.bar_chart(df)
+
+
+tab_examples, tab_upload = st.tabs(["🖼️ Example images", "⬆️ Upload / camera"])
+
+with tab_examples:
+    files = sorted(p for p in EXAMPLES_DIR.glob("*") if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"})
+    if not files:
+        st.info("Put some images in the `examples/` folder and they will show up here.")
+    else:
+        cols = st.columns(len(files))
+        for col, f in zip(cols, files):
+            col.image(Image.open(f).convert("L"), caption=f.stem.capitalize(), width="stretch")
+        choice = st.radio("Choose an example", [f.name for f in files], horizontal=True,
+                          format_func=lambda n: Path(n).stem.capitalize())
+        if st.button("Predict example", type="primary"):
+            classify((EXAMPLES_DIR / choice).read_bytes(), choice)
+
+with tab_upload:
+    up = st.file_uploader("Upload an image", type=["jpg", "jpeg", "png", "webp"])
+    cam = st.camera_input("...or take a photo")
+    src = up or cam
+    if src is not None:
+        classify(src.getvalue(), src.name)
