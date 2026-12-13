@@ -1,11 +1,10 @@
-
+from typing import Annotated
 import io
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 import numpy as np
 import tensorflow as tf
-from typing import Annotated
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image, ImageOps, UnidentifiedImageError
