@@ -16,7 +16,6 @@ COPY examples ./examples
 RUN useradd --create-home appuser && chown -R appuser /app
 USER appuser
 
-ENV API_URL=http://backend:8000
 
 EXPOSE 8501
 HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 \
