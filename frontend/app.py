@@ -7,14 +7,7 @@ import requests
 import streamlit as st
 from PIL import Image, ImageOps
 
-def _normalize(url: str) -> str:
-    """Render's private-network value is 'host:port' without a scheme."""
-    url = url.strip().rstrip("/")
-    return url if url.startswith(("http://", "https://")) else f"http://{url}"
-
-
-# Docker / Render set API_URL; running locally falls back to localhost.
-API_URL_DEFAULT = _normalize(os.getenv("API_URL") or "http://127.0.0.1:8000")
+API_URL_DEFAULT = os.getenv("http://127.0.0.1:8000")
 EXAMPLES_DIR = Path(__file__).parent / "examples"
 EMOJI = {"angry": "😠", "happy": "😄", "neutral": "😐", "sad": "😢", "surprise": "😲"}
 
