@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import tensorflow as tf
+from typing import Annotated
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image, ImageOps, UnidentifiedImageError
@@ -52,8 +53,7 @@ def health():
 
 
 @app.post("/predict")
-async def predict(file: UploadFile = File(...)):
-    data = await file.read()
+async def predict(file: Annotated[UploadFile, File()]):    data = await file.read()
     if not data:
         raise HTTPException(status_code=400, detail="Empty file.")
     if len(data) > MAX_UPLOAD_BYTES:
