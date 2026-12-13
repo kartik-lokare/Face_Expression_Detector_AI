@@ -11,9 +11,9 @@
 [![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-CNN-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 [![Keras](https://img.shields.io/badge/Keras-Deep%20Learning-D00000?style=for-the-badge&logo=keras&logoColor=white)](https://keras.io/)
-[![CI](https://github.com/YOUR-USERNAME/REPO_NAME/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR-USERNAME/REPO_NAME/actions)
+[![CI](https://github.com/YOUR-USERNAME/REPO_NAME/actions/workflows/ci.yml/badge.svg)](https://github.com/katik-lokare/Face_Expression_Detector_AI/actions)
 
-**[🚀 Try the Live App](https://YOUR-FRONTEND-NAME.onrender.com)**
+**[🚀 Try the Live App](https://face-expression-detector-ai-2.onrender.com/)**
 
 </div>
 
@@ -323,7 +323,7 @@ With `autoDeployTrigger: checksPass`, Render only redeploys after the GitHub CI 
 
 > ⚠️ **Memory:** the backend runs TensorFlow and needs roughly **700 MB of RAM**. Render's free plan (512 MB) may be too small, so choose a plan with at least 1 GB for the backend if it crashes with an out-of-memory error.
 
-🔗 **Live app:** https://YOUR-FRONTEND-NAME.onrender.com
+🔗 **Live app:** https://face-expression-detector-ai-2.onrender.com
 
 ---
 
