@@ -7,7 +7,7 @@ import requests
 import streamlit as st
 from PIL import Image, ImageOps
 
-API_URL_DEFAULT = os.getenv("http://127.0.0.1:8000")
+API_URL_DEFAULT = os.getenv("https://face-expression-detector-ai.onrender.com")
 EXAMPLES_DIR = Path(__file__).parent / "examples"
 EMOJI = {"angry": "😠", "happy": "😄", "neutral": "😐", "sad": "😢", "surprise": "😲"}
 
