@@ -17,7 +17,7 @@ RUN useradd --create-home appuser && chown -R appuser /app
 USER appuser
 
 
-EXPOSE 8501
+
 HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 \
   CMD python -c "import os,urllib.request; urllib.request.urlopen('http://127.0.0.1:%s/_stcore/health' % os.environ.get('PORT','8501'))"
 
