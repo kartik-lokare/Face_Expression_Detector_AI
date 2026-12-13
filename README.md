@@ -11,7 +11,7 @@
 [![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-CNN-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 [![Keras](https://img.shields.io/badge/Keras-Deep%20Learning-D00000?style=for-the-badge&logo=keras&logoColor=white)](https://keras.io/)
-[![CI](https://github.com/katik-lokare/Face_Expression_Detector_AI/actions/workflows/ci.yml/badge.svg)](https://github.com/katik-lokare/Face_Expression_Detector_AI/actions)
+[![CI](https://github.com/katik-lokare/Face_Expression_Detector_AI/actions/workflows/ci.yml/badge.svg)]
 
 **[🚀 Try the Live App](https://face-expression-detector-ai-2.onrender.com/)**
 
