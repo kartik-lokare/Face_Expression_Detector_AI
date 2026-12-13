@@ -53,7 +53,7 @@ def health():
 
 
 @app.post("/predict")
-async def predict(file: Annotated[UploadFile, File()]):    data = await file.read()
+async def predict(file: Annotated[UploadFile, File()]):
     data = await file.read()
     if not data:
         raise HTTPException(status_code=400, detail="Empty file.")
