@@ -7,6 +7,7 @@ import requests
 import streamlit as st
 from PIL import Image, ImageOps
 
+
 def _normalize(url: str) -> str:
     url = url.strip().rstrip("/")
     return url if url.startswith(("http://", "https://")) else f"http://{url}"
