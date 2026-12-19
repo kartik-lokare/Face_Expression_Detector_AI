@@ -185,7 +185,7 @@ face-expression-detector/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/YOUR-USERNAME/REPO_NAME.git
+git clone https://github.com/kartik-lokare/Face_Expression_Detector_AI.git
 cd REPO_NAME
 
 # 2. Build and start both services
