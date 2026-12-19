@@ -361,10 +361,4 @@ Contributions, issues and feature requests are welcome! Feel free to open an [is
 - 🐙 GitHub: [@kartik-lokare](https://github.com/kartik-lokare)
 - 📧 Email: kartiklokare8@gmail.com
 
----
 
-<div align="center">
-
-⭐ If you found this project useful, consider giving it a star!
-
-</div>
