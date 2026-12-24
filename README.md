@@ -311,11 +311,6 @@ The project is deployed as **two separate Docker web services** on [Render](http
 | **Backend**  | `backend`      | `PORT` (provided by Render)              |
 | **Frontend** | `frontend`     | `API_URL` = public URL of the backend    |
 
-## 📸 Screenshots
-
-![Chat](Screenshots/chat.png)
-![Approvals](Screenshots/approvals.png)
-
 **Steps**
 
 1. Push the repository to GitHub
